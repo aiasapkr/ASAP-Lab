@@ -2,16 +2,28 @@
 
 Claude Code 데스크톱 앱(Code 탭)에 입히는 테마 플러그인이에요. 채팅창에 `/asap-theme 이름`을 치면 그 자리에서 바뀌어요.
 
-| 이름 | 모습 |
+| 명령어 | 모습 |
 |---|---|
-| `xmas` | 트리와 눈사람 위로 눈이 내리고 화면 아래에 쌓여요 |
-| `seoul` | 남산타워·롯데타워·한강 다리 위로 가는 비 |
-| `snow` | 밤하늘에 눈만 내리고 쌓여요 |
-| `apple` | 파란 말풍선 iMessage 느낌 |
-| `kakao` | 노란 말풍선 카카오톡 느낌 |
-| `slack` | 가지색 입력창 슬랙 느낌 |
-| `dm` | 보라 말풍선 인스타 DM 느낌 |
-| `off` | 원래 화면으로 |
+| `/asap-theme xmas` | 크리스마스: 트리와 눈사람 위로 눈이 내리고 화면 아래에 쌓여요 |
+| `/asap-theme seoul` | 서울 밤: 남산타워·롯데타워·한강 다리 위로 가는 비 |
+| `/asap-theme snow` | 눈: 밤하늘에 눈만 내려요 |
+| `/asap-theme apple` | iMessage: 파란 말풍선 |
+| `/asap-theme kakao` | 카카오톡: 노란 말풍선 |
+| `/asap-theme slack` | 슬랙: 가지색 입력창 |
+| `/asap-theme dm` | 인스타 DM: 보라 말풍선 |
+| `/asap-theme off` | 원래 화면으로 |
+
+## 실제 화면
+
+| 크리스마스 `xmas` | 서울 밤 `seoul` |
+|---|---|
+| ![크리스마스](previews/xmas.jpg) | ![서울 밤](previews/seoul.jpg) |
+| **눈 `snow`** | **iMessage `apple`** |
+| ![눈](previews/snow.jpg) | ![iMessage](previews/apple.jpg) |
+| **카카오톡 `kakao`** | **슬랙 `slack`** |
+| ![카카오톡](previews/kakao.jpg) | ![슬랙](previews/slack.jpg) |
+| **인스타 DM `dm`** | |
+| ![인스타 DM](previews/dm.jpg) | |
 
 ## 설치
 
