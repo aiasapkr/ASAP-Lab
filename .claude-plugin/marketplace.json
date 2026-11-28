@@ -1,0 +1,1 @@
+{ "name": "asap-themes", "owner": { "name": "ASAP" }, "plugins": [ { "name": "asap-themes", "source": "./claude-code-themes/plugins/asap-themes", "description": "ASAP 테마 7종 (/asap-theme)" } ] }
