@@ -1,1 +1,23 @@
-{ "name": "asap-themes", "owner": { "name": "ASAP" }, "plugins": [ { "name": "asap-themes", "source": "./claude-code-themes/plugins/asap-themes", "description": "ASAP 테마 7종 (/asap-theme)" } ] }
+{
+ "name": "asap-themes",
+ "owner": {
+  "name": "ASAP"
+ },
+ "plugins": [
+  {
+   "name": "asap-themes",
+   "source": "./claude-code-themes/plugins/asap-themes",
+   "description": "ASAP 테마 7종 (/asap-theme)"
+  },
+  {
+   "name": "usage-band",
+   "source": "./claude-code-usage-band/plugins/usage-band",
+   "description": "입력창 위에 Claude 사용량(5시간·주간)과 초기화까지 남은 시간"
+  },
+  {
+   "name": "asap-usage",
+   "source": "./claude-code-asap-usage/plugins/asap-usage",
+   "description": "Claude 사용량이 장면이 되는 테마(어항·서울·크리스마스·눈·카톡·애플) (/asap-usage)"
+  }
+ ]
+}

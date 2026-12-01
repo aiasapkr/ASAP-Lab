@@ -1,0 +1,1 @@
+{ "name": "usage-band", "version": "0.1.1", "description": "입력창 위에 Claude 사용량(5시간·주간 한도)과 초기화까지 남은 시간을 늘 보여 줘요", "types": "./types/index.d.ts" }
