@@ -1,0 +1,1 @@
+{ "name": "asap-invite", "version": "1.0.0", "description": "연말 약속 초대장: Claude에게 말하면 초대장 링크를 만들어 줘요. 친구들은 카톡에서 봉투를 열고 참석·불참으로 회신해요 (/asap-invite:invite)", "author": { "name": "ASAP (@ai.asap.kr)" }, "homepage": "https://asapai.co.kr/i/" }

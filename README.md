@@ -7,5 +7,6 @@
 | [claude-code-themes](claude-code-themes) | Claude Code 데스크톱 앱 테마 7종(크리스마스·서울 밤·눈·카카오톡·슬랙·인스타 DM·iMessage) |
 | [claude-code-usage-band](claude-code-usage-band) | 입력창 위에 Claude 사용량(5시간·주간)과 초기화까지 남은 시간을 보여 주는 띠 |
 | [claude-code-asap-usage](claude-code-asap-usage) | 사용량이 배경 장면이 되는 테마(어항·서울·크리스마스·눈·카톡·애플, /asap-usage) |
+| [claude-code-invite](claude-code-invite) | 연말 약속 초대장. Claude에게 말하면 링크를 만들어 주고, 친구들은 봉투를 열어 이름을 눌러 참석을 알려요(/asap-invite:invite) |
 
 자세한 설명은 [asapai.co.kr/lab](https://asapai.co.kr/lab/)에 있어요.
