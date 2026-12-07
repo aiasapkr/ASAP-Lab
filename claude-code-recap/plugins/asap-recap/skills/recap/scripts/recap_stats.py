@@ -25,6 +25,7 @@ def add(ts, text, proj=""):
         prompts.append((d, t, proj))
 
 # Claude Code: 프로젝트별 대화 기록
+seen_uuid = set()
 for f in glob.glob(f"{HOME}/.claude/projects/*/*.jsonl"):
     proj = "-".join([x for x in os.path.basename(os.path.dirname(f)).split("-") if x][-2:]) or "home"
     try:
@@ -35,7 +36,15 @@ for f in glob.glob(f"{HOME}/.claude/projects/*/*.jsonl"):
                 j = json.loads(line)
             except Exception:
                 continue
-            if j.get("type") != "user" or j.get("isMeta") or j.get("isSidechain"):
+            if j.get("type") != "user" or j.get("isMeta") or j.get("isSidechain") or j.get("isCompactSummary"):
+                continue
+            # 이어 하기·포크한 대화는 앞 기록을 새 파일에 그대로 복사한다 → 같은 메시지(uuid)는 한 번만
+            u = j.get("uuid")
+            if u in seen_uuid:
+                continue
+            seen_uuid.add(u)
+            # claude -p 같은 자동 실행(스크립트·예약 작업)은 내가 친 말이 아니다
+            if str(j.get("entrypoint", "")).startswith("sdk"):
                 continue
             c = (j.get("message") or {}).get("content")
             if isinstance(c, list):
