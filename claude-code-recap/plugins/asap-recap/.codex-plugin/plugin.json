@@ -1,0 +1,22 @@
+{
+  "name": "asap-recap",
+  "version": "1.1.0",
+  "description": "2026 AI 리캡: 내 컴퓨터의 Codex·Claude Code 기록을 보고 46초 스토리 영상(MP4)을 바로 만들어요",
+  "author": { "name": "ASAP (@ai.asap.kr)", "url": "https://www.instagram.com/ai.asap.kr/" },
+  "homepage": "https://asapai.co.kr/lab/recap/",
+  "repository": "https://github.com/aiasapkr/ASAP-Lab",
+  "license": "MIT",
+  "keywords": ["recap", "2026", "video"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ASAP 2026 AI 리캡",
+    "shortDescription": "내 AI 기록으로 46초 리캡 영상",
+    "longDescription": "이 컴퓨터의 Codex·Claude Code 기록에서 대화한 날, 달별 빈도, 많이 쓴 시간대, 자주 한 말을 세고, 주제와 AI 유형을 골라 asapai.co.kr/lab/recap 에서 MP4로 저장해요. 기록 원문은 컴퓨터 밖으로 나가지 않아요.",
+    "developerName": "ASAP",
+    "category": "Productivity",
+    "capabilities": ["Read"],
+    "websiteURL": "https://asapai.co.kr/lab/recap/",
+    "defaultPrompt": ["내 2026 AI 리캡 영상 만들어 줘"],
+    "brandColor": "#4AA8FF"
+  }
+}

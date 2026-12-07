@@ -1,1 +1,1 @@
-{ "name": "asap-recap", "version": "1.0.0", "description": "2026 AI 리캡: 내 컴퓨터의 Claude Code·Codex 기록을 보고 46초 스토리 영상(MP4)을 바로 만들어요 (/asap-recap:recap)", "author": { "name": "ASAP (@ai.asap.kr)" }, "homepage": "https://asapai.co.kr/lab/recap/" }
+{ "name": "asap-recap", "version": "1.1.0", "description": "2026 AI 리캡: 내 컴퓨터의 Claude Code·Codex 기록을 보고 46초 스토리 영상(MP4)을 바로 만들어요 (/asap-recap:recap)", "author": { "name": "ASAP (@ai.asap.kr)" }, "homepage": "https://asapai.co.kr/lab/recap/", "license": "MIT" }

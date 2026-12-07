@@ -1,22 +1,23 @@
 ---
-description: 내 Claude Code·Codex 기록으로 2026 AI 리캡 영상(MP4)을 바로 만들어요
-argument-hint: "[영상에 넣을 이름이나 닉네임]"
+name: recap
+description: 2026 AI 리캡 영상 만들기. 사용자가 "AI 리캡", "올해 AI 결산", "리캡 영상 만들어 줘"라고 하거나 /asap-recap:recap 을 부르면 쓴다. 이 컴퓨터의 Claude Code·Codex 기록을 세서 asapai.co.kr/lab/recap 링크를 만들고 브라우저로 열어 MP4를 저장한다.
+license: MIT
 allowed-tools: Bash(python3 *recap_stats.py*), Bash(open *asapai.co.kr/lab/recap*), Bash(xdg-open *asapai.co.kr/lab/recap*), Bash(cmd /c start *asapai.co.kr/lab/recap*)
 ---
 
-사용자의 2026 AI 리캡 영상을 만든다. 사용자에게 아무것도 고르게 하지 않는다. 말투는 해요체, 짧게.
+사용자의 2026 AI 리캡 영상을 만든다. 사용자에게 아무것도 고르게 하지 않는다. 말투는 해요체, 짧게. Claude Code와 Codex 어디서 불러도 같은 순서로 한다.
 
-영상에 넣을 이름: $ARGUMENTS (비어 있으면 이름 없이 만든다. 묻지 않는다.)
+영상에 넣을 이름: 사용자가 스킬을 부르며 함께 적은 이름이나 닉네임 (예: `/asap-recap:recap 민수`, "ASAP 이름으로 리캡 만들어 줘" → 민수, ASAP). 14자까지. 없으면 이름 없이 만들고 묻지 않는다.
 
 ## 1. 내 기록에서 숫자 뽑기
 
-아래 명령 하나를 실행한다. 이 컴퓨터의 Claude Code·Codex 기록만 읽고 아무 데도 보내지 않는다.
+아래 명령 하나를 실행한다. `<이 SKILL.md가 있는 폴더>` 는 지금 읽고 있는 이 파일의 폴더 경로로 바꾼다. 이 컴퓨터의 Claude Code·Codex 기록만 읽고 아무 데도 보내지 않는다.
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/recap_stats.py"
+python3 "<이 SKILL.md가 있는 폴더>/scripts/recap_stats.py"
 ```
 
-`error` 가 나오면 그 문장을 전하고, "https://asapai.co.kr/lab/recap/ 에서 ChatGPT·Claude로 만들기를 눌러 보세요"라고 안내하고 끝낸다.
+`error` 가 나오면 그 문장을 전하고, "https://asapai.co.kr/lab/recap/ 에서 질문을 복사해 평소 쓰는 AI에 붙여 넣어 보세요"라고 안내하고 끝낸다.
 
 ## 2. 링크 값 채우기
 
@@ -25,7 +26,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/recap_stats.py"
 | 키 | 값 |
 |---|---|
 | `name` | 위 이름. 없으면 뺀다 |
-| `tools` | 많이 쓴 순서로 최대 3개, 쉼표로 구분. `uses_claude_code` 면 `Claude+Code`, `uses_codex` 면 `Codex`. 네가 확실히 아는 다른 AI 도구가 있으면 더한다 |
+| `tools` | 많이 쓴 순서로 최대 3개, 쉼표로 구분. `uses_claude_code` 면 `Claude+Code`, `uses_codex` 면 `Codex` (둘 다면 `claude_code_prompts`·`codex_prompts` 가 큰 쪽이 먼저). 네가 확실히 아는 다른 AI 도구가 있으면 더한다 |
 | `days` | `days` 그대로 |
 | `m` | `months` 12개를 쉼표로 |
 | `time` | `time` 그대로 (null 이면 뺀다) |

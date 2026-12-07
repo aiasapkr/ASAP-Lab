@@ -1,0 +1,12 @@
+{
+  "name": "asap-lab",
+  "interface": { "displayName": "ASAP Lab" },
+  "plugins": [
+    {
+      "name": "asap-recap",
+      "source": { "source": "local", "path": "./claude-code-recap/plugins/asap-recap" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

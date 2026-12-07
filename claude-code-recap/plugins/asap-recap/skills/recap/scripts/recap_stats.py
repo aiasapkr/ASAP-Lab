@@ -45,17 +45,51 @@ for f in glob.glob(f"{HOME}/.claude/projects/*/*.jsonl"):
         pass
 has_claude = bool(prompts)
 
-# Codex: history.jsonl (ts=초, text)
-n0 = len(prompts)
-for f in [f"{HOME}/.codex/history.jsonl"]:
-    if os.path.exists(f):
+n_claude = len(prompts)
+
+# Codex: 데스크톱 앱·CLI 대화(sessions/**/rollout-*.jsonl 의 사용자 입력) + history.jsonl(ts=초, text). 같은 날 같은 문장은 한 번만
+seen = set()
+def add_codex(ts, text, proj):
+    if not isinstance(text, str) or not text.strip():
+        return
+    k = (str(ts)[:10], text.strip()[:200])
+    if k in seen:
+        return
+    seen.add(k)
+    add(ts, text, proj)
+for f in glob.glob(f"{HOME}/.codex/sessions/**/rollout-*.jsonl", recursive=True):
+    proj = "codex"
+    try:
         for line in open(f, encoding="utf-8", errors="ignore"):
+            if '"role":"user"' not in line.replace(" ", "") and '"cwd"' not in line:
+                continue
             try:
                 j = json.loads(line)
-                add(j.get("ts"), j.get("text"), "codex")
             except Exception:
-                pass
-has_codex = len(prompts) > n0
+                continue
+            p = j.get("payload") or {}
+            if j.get("type") == "session_meta" and p.get("cwd"):
+                proj = "codex-" + "-".join([x for x in str(p["cwd"]).split("/") if x][-1:])
+            if j.get("type") == "response_item" and p.get("role") == "user":
+                for x in p.get("content") or []:
+                    if isinstance(x, dict) and x.get("type") == "input_text":
+                        t = x.get("text", "")
+                        if t.startswith("#") or "<INSTRUCTIONS>" in t[:300]:
+                            continue
+                        add_codex(j.get("timestamp"), t, proj)
+    except Exception:
+        pass
+f = f"{HOME}/.codex/history.jsonl"
+if os.path.exists(f):
+    for line in open(f, encoding="utf-8", errors="ignore"):
+        try:
+            j = json.loads(line)
+            ts = j.get("ts")
+            add_codex(dt.datetime.fromtimestamp(ts).isoformat() if isinstance(ts, (int, float)) else ts, j.get("text"), "codex")
+        except Exception:
+            pass
+n_codex = len(prompts) - n_claude
+has_codex = n_codex > 0
 
 if not prompts:
     print(json.dumps({"error": f"{YEAR}년 기록을 찾지 못했어요"}, ensure_ascii=False))
@@ -99,5 +133,6 @@ print(json.dumps({
     "months": months, "month_days": [per_month.get(m, 0) for m in range(1, 13)],
     "time": time_idx, "time_counts": {str(k): v for k, v in tc.items()},
     "say": say, "uses_claude_code": has_claude, "uses_codex": has_codex,
+    "claude_code_prompts": n_claude, "codex_prompts": n_codex,
     "median_prompt_chars": lens[len(lens) // 2], "projects": projects, "sample": sample,
 }, ensure_ascii=False))
