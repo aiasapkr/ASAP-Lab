@@ -110,17 +110,16 @@ for d, _, _ in prompts:
             tc[i] += 1
 time_idx = tc.most_common(1)[0][0] if tc else None
 
-# 자주 한 말: 0 정리해 줘 / 1 쉽게 설명해 줘 / 2 다시 해 줘 / 3 더 짧게 / 4 아이디어 더 줘 / 5 이거 맞아? / 6 고마워
-SAY = [r"정리|요약|summar", r"설명|쉽게|뭐야|왜 |explain", r"다시|again|retry|redo", r"짧게|줄여|간단히|shorter",
-       r"아이디어|추천|제안|idea", r"맞아\??|맞나|맞지|확인해|is (this|it) (right|correct)", r"고마|감사|thank"]
-sc = Counter()
+# 자주 한 말: 미리 정한 목록 없이, 내가 실제로 짧게 친 말을 그대로 센다(2~20자, 끝 문장부호·공백만 다듬음)
+def clean(t):
+    t = re.sub(r"\s+", " ", t.strip())
+    return re.sub(r"[\s.!~ㅎㅋ]+$", "", t)
+short_c = Counter()
 for _, t, _ in prompts:
-    for i, rx in enumerate(SAY):
-        if re.search(rx, t, re.I):
-            sc[i] += 1
-top = sc.most_common(5)
-tot = sum(n for _, n in top) or 1
-say = [[i, round(n * 100 / tot)] for i, n in top]
+    c = clean(t)
+    if 2 <= len(c) <= 20 and "\n" not in t.strip() and not re.search(r"https?://|/Users/|[A-Za-z0-9_]{25,}", c):
+        short_c[c] += 1
+frequent_short = [[t, n] for t, n in short_c.most_common(40) if n >= 2]
 
 projects = Counter(p[2] for p in prompts).most_common(8)
 random.seed(YEAR)
@@ -132,7 +131,7 @@ print(json.dumps({
     "year": YEAR, "prompts": len(prompts), "days": len(days), "first_day": str(days[0]),
     "months": months, "month_days": [per_month.get(m, 0) for m in range(1, 13)],
     "time": time_idx, "time_counts": {str(k): v for k, v in tc.items()},
-    "say": say, "uses_claude_code": has_claude, "uses_codex": has_codex,
+    "frequent_short": frequent_short, "uses_claude_code": has_claude, "uses_codex": has_codex,
     "claude_code_prompts": n_claude, "codex_prompts": n_codex,
     "median_prompt_chars": lens[len(lens) // 2], "projects": projects, "sample": sample,
 }, ensure_ascii=False))
