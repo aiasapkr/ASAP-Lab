@@ -101,14 +101,20 @@ def level(n):
     return 0 if n == 0 else 1 if n <= 3 else 2 if n <= 9 else 3 if n <= 19 else 4
 months = [level(per_month.get(m, 0)) for m in range(1, 13)]
 
-# 페이지 시간대: 0 아침 6–9시 / 1 낮 12–17시 / 2 밤 19–23시 / 3 새벽 0–4시
-B = [(6, 9), (12, 17), (19, 23), (0, 4)]
-tc = Counter()
-for d, _, _ in prompts:
-    for i, (a, b) in enumerate(B):
-        if a <= d.hour < b:
-            tc[i] += 1
-time_idx = tc.most_common(1)[0][0] if tc else None
+# 시간: 시각별 질문 수에서 가장 붐빈 3시간 구간(자정을 넘지 않게)
+hour_c = Counter(d.hour for d, _, _ in prompts)
+hours = [hour_c.get(h, 0) for h in range(24)]
+best = max(range(22), key=lambda h: sum(hours[h:h + 3]))
+time_range = [best, best + 3]
+time_share = round(sum(hours[best:best + 3]) * 100 / len(prompts))
+
+# 묻는 방식(즉흥 -1 ↔ 설계 1): 150자 이상이거나 여러 줄로 조건을 적은 질문 비율
+long_ratio = sum(1 for _, t, _ in prompts if len(t) >= 150 or t.count("\n") >= 2) / len(prompts)
+ask_score = round(max(-1.0, min(1.0, (long_ratio - 0.25) / 0.25)), 2)
+# 답을 받은 뒤(빠르게 -1 ↔ 끝까지 1): 짧게 고쳐 달라는 말(다시·아니·말고·수정·바꿔·빼 줘·좀 더 …) 비율
+FIX = re.compile(r"다시|아니|말고|수정|고쳐|바꿔|빼줘|빼 줘|ㄴㄴ|틀렸|이상해|안 ?돼|안됨|좀 더|더 ")
+fix_ratio = sum(1 for _, t, _ in prompts if len(t) <= 80 and FIX.search(t)) / len(prompts)
+react_score = round(max(-1.0, min(1.0, (fix_ratio - 0.10) / 0.10)), 2)
 
 # 자주 한 말: 미리 정한 목록 없이, 내가 실제로 짧게 친 말을 그대로 센다(2~20자, 끝 문장부호·공백만 다듬음)
 def clean(t):
@@ -130,7 +136,8 @@ lens = sorted(len(t) for _, t, _ in prompts)
 print(json.dumps({
     "year": YEAR, "prompts": len(prompts), "days": len(days), "first_day": str(days[0]),
     "months": months, "month_days": [per_month.get(m, 0) for m in range(1, 13)],
-    "time": time_idx, "time_counts": {str(k): v for k, v in tc.items()},
+    "time_range": time_range, "time_share": time_share, "hours": hours,
+    "ask_score": ask_score, "long_prompt_pct": round(long_ratio * 100), "react_score": react_score, "fix_prompt_pct": round(fix_ratio * 100),
     "frequent_short": frequent_short, "uses_claude_code": has_claude, "uses_codex": has_codex,
     "claude_code_prompts": n_claude, "codex_prompts": n_codex,
     "median_prompt_chars": lens[len(lens) // 2], "projects": projects, "sample": sample,
