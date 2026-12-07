@@ -23,6 +23,11 @@
    "name": "asap-invite",
    "source": "./claude-code-invite/plugins/asap-invite",
    "description": "연말 약속 초대장: 말하면 링크를 만들어 주고 친구들은 이름을 눌러 참석을 알려요 (/asap-invite:invite)"
+  },
+  {
+   "name": "asap-recap",
+   "source": "./claude-code-recap/plugins/asap-recap",
+   "description": "2026 AI 리캡: 내 Claude Code·Codex 기록으로 46초 스토리 영상을 바로 만들어요 (/asap-recap:recap)"
   }
  ]
 }
