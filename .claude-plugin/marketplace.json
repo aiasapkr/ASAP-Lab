@@ -28,6 +28,11 @@
    "name": "asap-recap",
    "source": "./claude-code-recap/plugins/asap-recap",
    "description": "2026 AI 리캡: 내 Claude Code·Codex 기록으로 46초 스토리 영상을 바로 만들어요 (/asap-recap:recap). Codex도 같은 레포에서 설치돼요"
+  },
+  {
+   "name": "asap-agent-playbook",
+   "source": "./claude-code-agent-playbook/plugins/asap-agent-playbook",
+   "description": "앤트로픽 '에이전트를 실무에 넣는 13단계'를 내 서비스에 적용해 보는 스킬 (/asap-agent-playbook:agent-playbook)"
   }
  ]
 }

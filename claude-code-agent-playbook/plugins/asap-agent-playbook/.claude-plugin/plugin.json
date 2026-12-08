@@ -1,0 +1,1 @@
+{ "name": "asap-agent-playbook", "version": "1.0.0", "description": "앤트로픽이 공개한 '에이전트를 실무에 넣는 13단계'를 내 서비스에 적용해 보는 스킬. 만들 만한 일인지부터 따지고 계획서(AGENT_PLAN.md)를 써 줘요 (/asap-agent-playbook:agent-playbook)", "author": { "name": "ASAP (@ai.asap.kr)" }, "homepage": "https://asapai.co.kr/code/claude-agent-playbook/" }
